@@ -13,7 +13,8 @@ process.env.TABBY_PLUGINS ??= ''
 process.env.TABBY_CONFIG_DIRECTORY ??= app.getPath('userData')
 
 process.setSourceMapsEnabled(true)
-import './sentry'
+import { initSentry } from './sentry'
+import { resolveCrashReporting } from './crashReportingGate'
 import './lru'
 import { parseArgs } from './cli'
 import { Application } from './app'
@@ -39,9 +40,16 @@ try {
     app.exit(1)
 }
 
+// Crash reporting is opt-in (crashReporting.enabled in config.yaml). Without it Sentry is not
+// initialised, so crashReporter.start is never called and chrome_crashpad_handler never starts.
+const crashReporting = resolveCrashReporting(configStore)
+if (crashReporting.sentry) {
+    initSentry()
+}
+
 process.mainModule = module
 
-const application = new Application(configStore)
+const application = new Application(configStore, crashReporting)
 
 // Register tabby:// URL scheme
 if (process.platform === 'linux') {
