@@ -40,12 +40,12 @@ profileDefaults:
   ssh:
     disableDynamicTitle: true
 recoverTabs: true
-enableAnalytics: false
+enableAnalytics: true
 enableWelcomeTab: true
 electronFlags: []
-enableAutomaticUpdates: false
+enableAutomaticUpdates: true
 crashReporting:
-  enabled: false
+  enabled: true
 hideTray: false
 version: 1
 vault: null

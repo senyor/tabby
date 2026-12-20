@@ -1,6 +1,6 @@
 /* eslint-disable */
-// Crash reporting is off unless config.yaml sets crashReporting.enabled: true. Without it Sentry is not
-// initialised, so Electron crashReporter.start is never called and chrome_crashpad_handler never starts.
+// Crash reporting is on, as in upstream Tabby, unless config.yaml sets crashReporting.enabled: false. Then
+// Sentry is not initialised, so Electron crashReporter.start is never called and chrome_crashpad_handler never starts.
 // The decision is made once per launch; main process and windows follow it until restart.
 
 export type GateState = "Unresolved" | "Enabled" | "Disabled";
@@ -26,9 +26,9 @@ export class Gate {
       case "Unresolved":
         switch (e) {
           case "configLoaded":
-            if (optedIn()) {
+            if (allowed()) {
                 this.state = "Enabled";
-            } else if (!optedIn()) {
+            } else if (!allowed()) {
                 this.state = "Disabled";
             }
             break;
@@ -84,15 +84,15 @@ export interface CrashReportingDecision {
 
 let loadedConfig: any = undefined
 
-/** Guard `opted in`: crash reporting runs only when config.yaml sets `crashReporting.enabled: true`. */
-function optedIn (): boolean {
-    return loadedConfig?.crashReporting?.enabled === true
+/** Guard `allowed`: crash reporting runs unless config.yaml sets `crashReporting.enabled: false`. */
+function allowed (): boolean {
+    return loadedConfig?.crashReporting?.enabled !== false
 }
 
 /**
  * Runs the gate on the raw config read at startup.
  * @param config raw config.yaml content, or undefined when it could not be read
- * @returns the decision, off unless the user opted in
+ * @returns the decision, on unless the user turned it off
  */
 export function resolveCrashReporting (config: any): CrashReportingDecision {
     loadedConfig = config

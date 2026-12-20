@@ -40,8 +40,8 @@ try {
     app.exit(1)
 }
 
-// Crash reporting is opt-in (crashReporting.enabled in config.yaml). Without it Sentry is not
-// initialised, so crashReporter.start is never called and chrome_crashpad_handler never starts.
+// crashReporting.enabled: false in config.yaml turns crash reporting off: Sentry is not initialised,
+// so crashReporter.start is never called and chrome_crashpad_handler never starts.
 const crashReporting = resolveCrashReporting(configStore)
 if (crashReporting.sentry) {
     initSentry()
