@@ -23,7 +23,7 @@ export class Application {
     userPluginsPath: string
 
     // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-    constructor (private configStore: any, readonly crashReportingEnabled: boolean) {
+    constructor (private configStore: any) {
         remote.initialize()
         this.ptyManager.init(this)
 

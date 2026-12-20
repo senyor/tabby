@@ -42,14 +42,13 @@ try {
 
 // crashReporting.enabled: false turns off Sentry, so crashReporter.start is never called
 // and chrome_crashpad_handler never starts
-const crashReportingEnabled = isCrashReportingEnabled(configStore)
-if (crashReportingEnabled) {
+if (isCrashReportingEnabled(configStore)) {
     initSentry()
 }
 
 process.mainModule = module
 
-const application = new Application(configStore, crashReportingEnabled)
+const application = new Application(configStore)
 
 // Register tabby:// URL scheme
 if (process.platform === 'linux') {

@@ -9,6 +9,7 @@ import macOSRelease from 'macos-release'
 import { compare as compareVersions } from 'compare-versions'
 
 import type { Application } from './app'
+import { isCrashReportingEnabled } from './crashReporting'
 import { parseArgs } from './cli'
 import { parseTabbyURL, isTabbyURL } from './urlHandler'
 import { isWindowsBuild } from './windows'
@@ -64,7 +65,7 @@ export class Window {
             minHeight: 300,
             webPreferences: {
                 nodeIntegration: true,
-                ...this.application.crashReportingEnabled ? { preload: path.join(__dirname, 'sentry.js') } : {},
+                ...isCrashReportingEnabled(this.configStore) ? { preload: path.join(__dirname, 'sentry.js') } : {},
                 backgroundThrottling: false,
                 contextIsolation: false,
             },
