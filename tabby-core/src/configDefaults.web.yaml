@@ -2,5 +2,6 @@ pluginBlacklist: ['local']
 terminal:
   recoverTabs: false
 enableAnalytics: false
+enableCrashReporting: false
 enableWelcomeTab: false
 enableAutomaticUpdates: false

@@ -14,7 +14,6 @@ process.env.TABBY_CONFIG_DIRECTORY ??= app.getPath('userData')
 
 process.setSourceMapsEnabled(true)
 import { initSentry } from './sentry'
-import { isCrashReportingEnabled } from './crashReporting'
 import './lru'
 import { parseArgs } from './cli'
 import { Application } from './app'
@@ -40,9 +39,8 @@ try {
     app.exit(1)
 }
 
-// crashReporting.enabled: false turns off Sentry, so crashReporter.start is never called
-// and chrome_crashpad_handler never starts
-if (isCrashReportingEnabled(configStore)) {
+// Without Sentry, crashReporter.start is never called and chrome_crashpad_handler never starts
+if (configStore.enableCrashReporting ?? true) {
     initSentry()
 }
 

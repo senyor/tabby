@@ -27,7 +27,6 @@
     "compileOnSave": false,
     "exclude": [
         "dist",
-        "test",
         "src",
         "node_modules",
         "*/node_modules"

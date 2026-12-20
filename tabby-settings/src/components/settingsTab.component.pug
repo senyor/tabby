@@ -93,7 +93,7 @@
                             .title(translate) Enable crash reporting
                             .description(translate) Sends crash dumps and error reports to the Tabby developers (Sentry). Takes effect after restart.
                         toggle(
-                            [(ngModel)]='config.store.crashReporting.enabled',
+                            [(ngModel)]='config.store.enableCrashReporting',
                             (ngModelChange)='saveConfiguration(true)',
                         )
 
