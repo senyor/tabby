@@ -64,7 +64,7 @@ export class Window {
             minHeight: 300,
             webPreferences: {
                 nodeIntegration: true,
-                ...(this.configStore.enableCrashReporting ?? true) ? { preload: path.join(__dirname, 'sentry.js') } : {},
+                preload: (this.configStore.enableCrashReporting ?? true) ? path.join(__dirname, 'sentry.js') : undefined,
                 backgroundThrottling: false,
                 contextIsolation: false,
             },

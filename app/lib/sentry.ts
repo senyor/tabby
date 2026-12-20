@@ -1,22 +1,14 @@
+const { init } = String(process.type) === 'main' ? require('@sentry/electron/dist/main') : require('@sentry/electron/dist/renderer')
+
 const SENTRY_DSN = 'https://4717a0a7ee0b4429bd3a0f06c3d7eec3@sentry.io/181876'
+let release = null
+try {
+    release = require('electron').app.getVersion()
+} catch {
+    release = require('@electron/remote').app.getVersion()
+}
 
-/**
- * Starts Sentry in the current process. In the main process this also calls Electron
- * crashReporter.start, which spawns chrome_crashpad_handler.
- */
-export function initSentry (): void {
-    if (process.env.TABBY_DEV) {
-        return
-    }
-    const { init } = String(process.type) === 'main' ? require('@sentry/electron/dist/main') : require('@sentry/electron/dist/renderer')
-
-    let release = null
-    try {
-        release = require('electron').app.getVersion()
-    } catch {
-        release = require('@electron/remote').app.getVersion()
-    }
-
+if (!process.env.TABBY_DEV) {
     init({
         dsn: SENTRY_DSN,
         release,
