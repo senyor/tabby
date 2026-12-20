@@ -12,7 +12,6 @@ import { Window, WindowOptions } from './window'
 import { pluginManager } from './pluginManager'
 import { PTYManager } from './pty'
 import { logMainError } from './errors'
-import { CrashReportingDecision } from './crashReportingGate'
 
 export class Application {
     private tray?: Tray
@@ -24,7 +23,7 @@ export class Application {
     userPluginsPath: string
 
     // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-    constructor (private configStore: any, readonly crashReporting: CrashReportingDecision) {
+    constructor (private configStore: any) {
         remote.initialize()
         this.ptyManager.init(this)
 

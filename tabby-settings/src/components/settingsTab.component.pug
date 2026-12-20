@@ -91,9 +91,9 @@
                     .form-line(*ngIf='hostApp.platform !== Platform.Web')
                         .header
                             .title(translate) Enable crash reporting
-                            .description(translate) Sends crash dumps and error reports to the Tabby developers (Sentry). Takes effect after restart.
+                            .description(translate) Sends crash dumps and error reports to the Tabby developers (Sentry).
                         toggle(
-                            [(ngModel)]='config.store.crashReporting.enabled',
+                            [(ngModel)]='config.store.enableCrashReporting',
                             (ngModelChange)='saveConfiguration(true)',
                         )
 
