@@ -44,6 +44,8 @@ enableAnalytics: true
 enableWelcomeTab: true
 electronFlags: []
 enableAutomaticUpdates: true
+crashReporting:
+  enabled: true
 hideTray: false
 version: 1
 vault: null
