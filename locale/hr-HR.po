@@ -747,6 +747,14 @@ msgstr "Aktiviraj"
 msgid "Enable analytics"
 msgstr "Aktiviraj analitikčke podatke"
 
+#: locale/tmp-html/tabby-settings/src/components/settingsTab.component.html
+msgid "Enable crash reporting"
+msgstr "Omogući izvješća o rušenju"
+
+#: locale/tmp-html/tabby-settings/src/components/settingsTab.component.html
+msgid "Sends crash dumps and error reports to the Tabby developers (Sentry). Takes effect after restart."
+msgstr "Šalje ispise rušenja i izvješća o pogreškama razvojnim programerima Tabbyja (Sentry). Primjenjuje se nakon ponovnog pokretanja."
+
 #: locale/tmp-html/tabby-settings/src/components/settingsTab.component.html:87
 msgid "Enable animations"
 msgstr "Aktiviraj animacije"
