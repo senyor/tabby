@@ -9,6 +9,7 @@ import macOSRelease from 'macos-release'
 import { compare as compareVersions } from 'compare-versions'
 
 import type { Application } from './app'
+import { isCrashReportingEnabled } from './crashReporting'
 import { parseArgs } from './cli'
 import { parseTabbyURL, isTabbyURL } from './urlHandler'
 import { isWindowsBuild } from './windows'
@@ -64,7 +65,6 @@ export class Window {
             minHeight: 300,
             webPreferences: {
                 nodeIntegration: true,
-                preload: path.join(__dirname, 'sentry.js'),
                 backgroundThrottling: false,
                 contextIsolation: false,
             },
@@ -86,6 +86,10 @@ export class Window {
                 bwOptions.x = closestDisplay.bounds.width / 2 - bwOptions.width! / 2
                 bwOptions.y = closestDisplay.bounds.height / 2 - bwOptions.height! / 2
             }
+        }
+
+        if (isCrashReportingEnabled(this.configStore)) {
+            bwOptions.webPreferences!.preload = path.join(__dirname, 'sentry.js')
         }
 
         if (this.configStore.appearance?.frame === 'native') {

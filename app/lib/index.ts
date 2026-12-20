@@ -13,8 +13,8 @@ process.env.TABBY_PLUGINS ??= ''
 process.env.TABBY_CONFIG_DIRECTORY ??= app.getPath('userData')
 
 process.setSourceMapsEnabled(true)
-import './sentry'
 import './lru'
+import { isCrashReportingEnabled } from './crashReporting'
 import { parseArgs } from './cli'
 import { Application } from './app'
 import electronDebug from 'electron-debug'
@@ -37,6 +37,10 @@ try {
 } catch (err) {
     dialog.showErrorBox('Could not read config', err.message)
     app.exit(1)
+}
+
+if (isCrashReportingEnabled(configStore)) {
+    require('./sentry')
 }
 
 process.mainModule = module
